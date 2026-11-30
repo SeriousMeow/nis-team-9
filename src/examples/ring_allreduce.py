@@ -11,7 +11,10 @@ def main():
     output_filename = sys.argv[1] if len(sys.argv) >= 2 else "output.xml"
 
     program = MSCCLProgram(
-        "ring_allreduce_2", fully_connected(2), AllReduce(2, 2, True), 1,
+        "ring_allreduce_2",
+        fully_connected(2),
+        AllReduce(2, 2, True),
+        1,
         threadblock_policy=ThreadblockPolicy.manual,
         instr_fusion=False,
         check_xml=False,
