@@ -11,5 +11,13 @@ dependencies = [
     "msccl @ git+https://github.com/microsoft/msccl-tools.git@030a750fc56e03fb863ffe48268672d84d4cdc7b",
 ]
 
+[project.optional-dependencies]
+test = ["pytest"]
+
 [tool.setuptools]
-packages = []
+packages = ["simulator"]
+package-dir = {"" = "src"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]

@@ -34,7 +34,7 @@
             pythonImportsCheck = [ "msccl" "msccl.language" ];
             doCheck = false;
           };
-          python = pkgs.python312.withPackages (_: [ msccl ]);
+          python = pkgs.python312.withPackages (ps: [ msccl ps.pytest ]);
         in
         {
           default = pkgs.mkShell {
