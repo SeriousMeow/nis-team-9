@@ -1,0 +1,13 @@
+xml,num_ranks
+algorithms/ring_n4.xml,4
+algorithms/ring_n8.xml,8
+algorithms/ring_n16.xml,16
+algorithms/allpairs_cs1_n4.xml,4
+algorithms/allpairs_cs1_n8.xml,8
+algorithms/allpairs_cs1_n16.xml,16
+channels/ring_n8_ch1.xml,8
+channels/ring_n8_ch2.xml,8
+channels/ring_n8_ch4.xml,8
+channels/ring_n8_ch8.xml,8
+instr_fusion/ring_n8_fusion0.xml,8
+instr_fusion/ring_n8_fusion1.xml,8
