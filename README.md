@@ -46,6 +46,21 @@ python src/examples/ring_allreduce.py
 
 Результат сохраняется в файл `output.xml`. Его сохранённая копия доступна в [artifacts/example/ring_allreduce_2.xml](artifacts/example/ring_allreduce_2.xml).
 
+## Запуск тестов
+
+Тесты можно запустить из корня репозитория в Nix-окружении:
+
+```sh
+nix develop --command python3 -m pytest -q
+```
+
+Для запуска без Nix сначала нужно установить тестовые зависимости:
+
+```sh
+python3 -m pip install '.[test]'
+python3 -m pytest -q
+```
+
 ## Навигация
 
 - [Описание проекта](nis/project.md)
@@ -57,5 +72,5 @@ python src/examples/ring_allreduce.py
 - [Результаты](nis/results.md)
 - [Финальная версия](nis/final.md)
 - Код: [src/](src/)
-- Тесты: [путь]
+- Тесты: [tests/](tests/)
 - Данные: [путь или описание внешнего хранилища]
