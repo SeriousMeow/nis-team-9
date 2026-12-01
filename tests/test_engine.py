@@ -1,0 +1,44 @@
+from pathlib import Path
+
+import pytest
+
+from simulator import DeadlockError, Operation, SimulationError, simulate
+
+
+STATIC = Path(__file__).parent / "static" / Path(__file__).stem
+
+
+def cost(operation: Operation) -> float:
+    return {"s": 2.5, "rrc": 0.5, "r": 0.0}[operation.kind]
+
+
+def test_ring_waits_for_messages_and_accounts_for_parallel_time(ring_xml: str) -> None:
+    inputs = [[1, 2], [4, 8]]
+    buffers, metrics = simulate(ring_xml, inputs, cost)
+    assert buffers == [[5, 10], [5, 10]]
+    assert inputs == [[1, 2], [4, 8]]
+    assert metrics.time_ticks == 5.5
+
+
+def test_cycle_without_future_events_reports_deadlock() -> None:
+    xml = (STATIC / "deadlock.xml").read_text(encoding="utf-8")
+    with pytest.raises(DeadlockError, match="deadlock") as error:
+        simulate(xml, [[1, 2], [4, 8]], cost)
+    assert "GPU 0, thread block 0, step 0 waits for GPU 1" in str(error.value)
+    assert "GPU 1, thread block 0, step 0 waits for GPU 0" in str(error.value)
+
+
+@pytest.mark.parametrize("duration", [-0.5, float("inf"), float("nan")])
+def test_rejects_invalid_duration(ring_xml: str, duration: float) -> None:
+    def invalid_cost(operation: Operation) -> float:
+        return duration
+
+    with pytest.raises(SimulationError, match="cost must be finite and nonnegative"):
+        simulate(ring_xml, [[1, 2], [4, 8]], invalid_cost)
+
+
+def test_reading_uninitialized_scratch_fails(ring_xml: str) -> None:
+    xml = ring_xml.replace('s_chunks="0"', 's_chunks="1"', 1)
+    xml = xml.replace('srcbuf="i"', 'srcbuf="s"', 1)
+    with pytest.raises(SimulationError, match="read before write"):
+        simulate(xml, [[1, 2], [4, 8]], cost)

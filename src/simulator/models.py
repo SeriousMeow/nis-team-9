@@ -7,4 +7,4 @@ type OutputBuffers = list[list[int | None]]
 
 @dataclass(frozen=True)
 class SimulationMetrics:
-    pass
+    time_ticks: float

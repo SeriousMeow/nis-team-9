@@ -1,17 +1,7 @@
-from pathlib import Path
-
 import pytest
 
 from simulator import SimulationError
 from simulator.schedule import ScheduleParseError, Step, parse_schedule
-
-
-@pytest.fixture
-def ring_xml() -> str:
-    fixture = (
-        Path(__file__).parent / "static" / Path(__file__).stem / "ring_allreduce_2.xml"
-    )
-    return fixture.read_text(encoding="utf-8")
 
 
 def test_parses_saved_ring_schedule(ring_xml: str) -> None:
