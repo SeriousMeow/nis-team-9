@@ -9,7 +9,19 @@ description = "GC3 schedule correctness"
 requires-python = ">=3.12"
 dependencies = [
     "msccl @ git+https://github.com/microsoft/msccl-tools.git@030a750fc56e03fb863ffe48268672d84d4cdc7b",
+    "tyro==1.0.17",
 ]
 
+[project.optional-dependencies]
+test = ["pytest"]
+
 [tool.setuptools]
-packages = []
+packages = ["simulator", "pipeline"]
+package-dir = {"" = "src"}
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+
+[tool.ruff.lint]
+select = ["N"]

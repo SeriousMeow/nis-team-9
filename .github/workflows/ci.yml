@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "artifacts/**"
+      - ".github/workflows/ci.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        id: install
+        run: python -m pip install ".[test]" ruff
+      - name: Check formatting
+        run: ruff format --check src tests
+      - name: Check naming
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: ruff check src tests
+      - name: Run tests
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: python -m pytest -q
+      - name: Verify generated artifacts match committed versions
+        run: |
+          python src/scripts/generate_experiments.py
+          if [ -n "$(git status --porcelain artifacts/experiments/)" ]; then
+            echo "::error::Generated artifacts differ from committed versions."
+            echo "Run 'python src/scripts/generate_experiments.py' locally and commit the result."
+            exit 1
+          fi
+
+      - name: End-to-end pipeline check
+        run: |
+          python -m src.main run \
+            --format json \
+            --report "$RUNNER_TEMP/full.json"
+
+          if ! diff -u artifacts/reports/full.json "$RUNNER_TEMP/full.json"; then
+            echo "::error::Generated report differs from artifacts/reports/full.json."
+            echo "Run 'src/scripts/update_artifacts.sh' locally and commit the result."
+            exit 1
+          fi

@@ -1,0 +1,368 @@
+{
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "results": [
+    {
+      "case_id": "ring_n2_example",
+      "group": "examples",
+      "tags": [
+        "smoke"
+      ],
+      "input": "fixed-2x2",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 4.0
+      },
+      "stats": {
+        "gpu_count": 2,
+        "channel_count": 1,
+        "threadblock_count": 2
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_ch1",
+      "group": "channels",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 28.0
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 1,
+        "threadblock_count": 8
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_ch1",
+      "group": "channels",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "table(s=2.5,rrc=0.5,r=0.0;default=1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 38.5
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 1,
+        "threadblock_count": 8
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_ch2",
+      "group": "channels",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 28.0
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 2,
+        "threadblock_count": 16
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_ch2",
+      "group": "channels",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "table(s=2.5,rrc=0.5,r=0.0;default=1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 38.5
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 2,
+        "threadblock_count": 16
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_ch4",
+      "group": "channels",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 28.0
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 4,
+        "threadblock_count": 32
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_ch4",
+      "group": "channels",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "table(s=2.5,rrc=0.5,r=0.0;default=1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 38.5
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 4,
+        "threadblock_count": 32
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_ch8",
+      "group": "channels",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 28.0
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 8,
+        "threadblock_count": 64
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_ch8",
+      "group": "channels",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "table(s=2.5,rrc=0.5,r=0.0;default=1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 38.5
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 8,
+        "threadblock_count": 64
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n4",
+      "group": "algorithms",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 12.0
+      },
+      "stats": {
+        "gpu_count": 4,
+        "channel_count": 1,
+        "threadblock_count": 4
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8",
+      "group": "algorithms",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 28.0
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 1,
+        "threadblock_count": 8
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n16",
+      "group": "algorithms",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 60.0
+      },
+      "stats": {
+        "gpu_count": 16,
+        "channel_count": 1,
+        "threadblock_count": 16
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "allpairs_cs1_n4",
+      "group": "algorithms",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 7.0
+      },
+      "stats": {
+        "gpu_count": 4,
+        "channel_count": 1,
+        "threadblock_count": 13
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "allpairs_cs1_n8",
+      "group": "algorithms",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 11.0
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 1,
+        "threadblock_count": 57
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "allpairs_cs1_n16",
+      "group": "algorithms",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 19.0
+      },
+      "stats": {
+        "gpu_count": 16,
+        "channel_count": 1,
+        "threadblock_count": 241
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_fusion0",
+      "group": "instr_fusion",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 28.0
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 1,
+        "threadblock_count": 8
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "ring_n8_fusion1",
+      "group": "instr_fusion",
+      "tags": [
+        "experiment"
+      ],
+      "input": "seed-1",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": {
+        "time_ticks": 15.0
+      },
+      "stats": {
+        "gpu_count": 8,
+        "channel_count": 1,
+        "threadblock_count": 8
+      },
+      "outputs": null,
+      "error": null
+    },
+    {
+      "case_id": "deadlock",
+      "group": null,
+      "tags": [
+        "negative"
+      ],
+      "input": "fixed-2x2",
+      "cost": "uniform(1.0)",
+      "status": "passed",
+      "metrics": null,
+      "stats": null,
+      "outputs": null,
+      "error": {
+        "type": "DeadlockError",
+        "message": "deadlock: GPU 0, thread block 0, step 0 waits for GPU 1 on channel 0; GPU 1, thread block 0, step 0 waits for GPU 0 on channel 0"
+      }
+    }
+  ]
+}
