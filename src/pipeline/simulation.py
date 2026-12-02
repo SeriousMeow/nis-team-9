@@ -53,13 +53,3 @@ def ensure_supported(schedule: Schedule) -> None:
                         location,
                         "extend the simulator or mark the case as unsupported",
                     )
-                if (
-                    step.dependency_block != -1
-                    or step.dependency_step != -1
-                    or step.has_dependency
-                ):
-                    raise UnsupportedFeatureError(
-                        "explicit dependencies",
-                        location,
-                        "extend the simulator or mark the case as unsupported",
-                    )

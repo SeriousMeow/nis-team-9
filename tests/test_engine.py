@@ -63,3 +63,24 @@ def test_local_copy_reduce_and_nop() -> None:
     buffers, metrics = simulate(xml, [[7, 9]], uniform_cost)
     assert buffers == [[7, 16]]
     assert metrics.time_ticks == 3.0
+
+
+def test_waits_until_dependency_finishes() -> None:
+    xml = (STATIC / "dependency.xml").read_text(encoding="utf-8")
+
+    def dependency_cost(operation: Operation) -> float:
+        return {"cpy": 2.5, "nop": 0.0, "re": 0.5}[operation.kind]
+
+    buffers, metrics = simulate(xml, [[7, 9]], dependency_cost)
+    assert buffers == [[7, 16]]
+    assert metrics.time_ticks == 3.0
+
+
+def test_dependency_cycle_reports_deadlock() -> None:
+    xml = (STATIC / "dependency.xml").read_text(encoding="utf-8")
+    xml = xml.replace('hasdep="1"', 'hasdep="1" depid="0" deps="0"')
+
+    with pytest.raises(DeadlockError, match="waits for thread block") as error:
+        simulate(xml, [[7, 9]], uniform_cost)
+    assert "thread block 0, step 0 waits for thread block 1, step 0" in str(error.value)
+    assert "thread block 1, step 0 waits for thread block 0, step 0" in str(error.value)

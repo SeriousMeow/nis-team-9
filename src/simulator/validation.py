@@ -36,6 +36,7 @@ def validate_schedule(schedule: Schedule, inputs: InputBuffers) -> None:
 
 def _validate_blocks(gpu: GpuSchedule, schedule: Schedule) -> None:
     seen: set[int] = set()
+    step_counts = {block.id: len(block.steps) for block in gpu.blocks}
     for block in gpu.blocks:
         if block.id in seen or not 0 <= block.channel < schedule.channel_count:
             raise SimulationError(
@@ -46,7 +47,20 @@ def _validate_blocks(gpu: GpuSchedule, schedule: Schedule) -> None:
             location = f"GPU {gpu.rank}, thread block {block.id}, step {index}"
             if step.index != index:
                 raise SimulationError(f"{location}: step indices must follow XML order")
+            _validate_dependency(step, step_counts, location)
             _validate_step(step, block, gpu, schedule.gpu_count, location)
+
+
+def _validate_dependency(
+    step: Step, step_counts: dict[int, int], location: str
+) -> None:
+    if (step.dependency_block, step.dependency_step) == (-1, -1):
+        return
+    if not 0 <= step.dependency_step < step_counts.get(step.dependency_block, 0):
+        raise SimulationError(
+            f"{location}: invalid dependency on thread block "
+            f"{step.dependency_block}, step {step.dependency_step}"
+        )
 
 
 def _validate_step(
@@ -54,8 +68,6 @@ def _validate_step(
 ) -> None:
     if step.kind not in SUPPORTED_INSTRUCTIONS:
         raise SimulationError(f"{location}: unsupported instruction {step.kind!r}")
-    if step.dependency_block != -1 or step.dependency_step != -1 or step.has_dependency:
-        raise SimulationError(f"{location}: explicit dependencies are unsupported")
     if step.kind == "nop":
         return
 

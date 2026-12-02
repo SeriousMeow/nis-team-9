@@ -79,6 +79,7 @@ def _run(
 ) -> float:
     messages: Messages = defaultdict(deque)
     events: list[Event] = []
+    states = {(state.rank, state.block.id): state for state in blocks}
     time = 0.0
     while True:
         waiting: list[str] = []
@@ -86,6 +87,14 @@ def _run(
             if state.busy or state.finished:
                 continue
             step = state.block.steps[state.cursor]
+            if step.dependency_block != -1:
+                predecessor = states[state.rank, step.dependency_block]
+                if predecessor.cursor <= step.dependency_step:
+                    waiting.append(
+                        f"{state.location} waits for thread block {step.dependency_block}, "
+                        f"step {step.dependency_step}"
+                    )
+                    continue
             payload = _prepare_step(state, step, buffers[state.rank], messages)
             if payload is None:
                 waiting.append(

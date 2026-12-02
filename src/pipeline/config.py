@@ -9,7 +9,6 @@ from .models import (
     CaseConfig,
     CaseDefaults,
     ExpectError,
-    ExpectUnsupported,
     GroupConfig,
     PipelineConfig,
     StageName,
@@ -80,8 +79,6 @@ ALGORITHMS: GroupConfig = GroupConfig(
                 source=FileScheduleSource(
                     ARTIFACTS / f"algorithms/allpairs_cs1_n{size}.xml"
                 ),
-                expect=ExpectUnsupported("explicit dependencies"),
-                tags=frozenset({"unsupported"}),
             )
             for size in (4, 8, 16)
         ),
