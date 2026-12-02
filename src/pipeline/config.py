@@ -19,16 +19,12 @@ from .sources import FileScheduleSource
 
 ARTIFACTS: Path = ROOT / "artifacts" / "experiments"
 
-CHANNEL_INPUTS: tuple[InputGenerator, ...] = (
-    RandomInputGenerator("seed-1", seed=1),
-)
+CHANNEL_INPUTS: tuple[InputGenerator, ...] = (RandomInputGenerator("seed-1", seed=1),)
 CHANNEL_COSTS: tuple[CostModel, ...] = (
     UniformCostModel(1.0),
     TableCostModel({"s": 2.5, "rrc": 0.5, "r": 0.0}),
 )
-SIZE_INPUTS: tuple[InputGenerator, ...] = (
-    RandomInputGenerator("seed-1", seed=1),
-)
+SIZE_INPUTS: tuple[InputGenerator, ...] = (RandomInputGenerator("seed-1", seed=1),)
 SIZE_COSTS: tuple[CostModel, ...] = (UniformCostModel(1.0),)
 
 

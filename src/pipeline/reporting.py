@@ -25,7 +25,7 @@ class JsonReportWriter(ReportWriter):
 def format_report(report: PipelineReport, verbose: bool = False) -> str:
     lines = [format_result(result, verbose) for result in report.results]
     if lines:
-        lines.append('')
+        lines.append("")
     lines.append(format_summary(report))
     return "\n".join(lines)
 
@@ -49,9 +49,7 @@ def format_summary(report: PipelineReport) -> str:
     total = len(report.results)
     counts = report.summary
     parts = [
-        f"{status.value}={counts[status]}"
-        for status in CaseStatus
-        if counts[status]
+        f"{status.value}={counts[status]}" for status in CaseStatus if counts[status]
     ]
     if not parts:
         return f"summary: total={total}"

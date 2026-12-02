@@ -29,7 +29,9 @@ class CaseRunner:
                     f"collective={schedule.collective!r}, inplace={schedule.inplace}",
                 )
         except Exception as error:
-            return CaseRunner._all_results(case, _classify_error(case.expect, error), error)
+            return CaseRunner._all_results(
+                case, _classify_error(case.expect, error), error
+            )
 
         results: list[CaseResult] = []
         for input_generator in case.inputs:
@@ -39,10 +41,11 @@ class CaseRunner:
             except Exception as error:
                 status = _classify_error(case.expect, error)
                 results.extend(
-                    CaseRunner._results_for_costs(case, input_generator.name, status, error)
+                    CaseRunner._results_for_costs(
+                        case, input_generator.name, status, error
+                    )
                 )
                 continue
-
 
             for cost_model in case.costs:
                 result = CaseRunner._run_subtest(

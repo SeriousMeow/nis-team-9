@@ -41,9 +41,7 @@ class CaseResolver:
             inputs=case.inputs if case.inputs is not None else group.defaults.inputs,
             costs=case.costs if case.costs is not None else group.defaults.costs,
             oracle=case.oracle if case.oracle is not None else group.defaults.oracle,
-            expect=case.expect
-            if case.expect is not None
-            else group.defaults.expect,
+            expect=case.expect if case.expect is not None else group.defaults.expect,
             tags=group.defaults.tags | case.tags,
         )
 
@@ -91,7 +89,5 @@ class CaseResolver:
         seen: set[str] = set()
         for name in names:
             if name in seen:
-                raise ConfigurationError(
-                    f"case {case_id!r}: duplicate {kind} {name!r}"
-                )
+                raise ConfigurationError(f"case {case_id!r}: duplicate {kind} {name!r}")
             seen.add(name)
