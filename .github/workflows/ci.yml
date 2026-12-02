@@ -43,3 +43,15 @@ jobs:
             echo "Run 'python src/scripts/generate_experiments.py' locally and commit the result."
             exit 1
           fi
+
+      - name: End-to-end pipeline check
+        run: |
+          python -m src.main run \
+            --format json \
+            --report "$RUNNER_TEMP/full.json"
+
+          if ! diff -u artifacts/reports/full.json "$RUNNER_TEMP/full.json"; then
+            echo "::error::Generated report differs from artifacts/reports/full.json."
+            echo "Run 'src/scripts/update_artifacts.sh' locally and commit the result."
+            exit 1
+          fi
