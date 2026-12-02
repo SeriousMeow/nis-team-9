@@ -138,4 +138,4 @@ python3 -m pytest -q
 - [Финальная версия](nis/final.md)
 - Код: [src/](src/)
 - Тесты: [tests/](tests/)
-- Данные: [путь или описание внешнего хранилища]
+- Данные: [XML-расписания экспериментов](artifacts/experiments/) и [результаты прогонов](artifacts/reports/full.json)
