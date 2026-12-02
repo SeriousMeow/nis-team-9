@@ -135,7 +135,6 @@ def sweep_instr_fusion():
                     collective=AllReduce(n, n, True),
                     algorithm_call=lambda: allreduce_ring(n, 1),
                     instr_fusion=fusion,
-                    threadblock_policy=ThreadblockPolicy.auto,
                 )
             )
         except Exception as e:
@@ -147,7 +146,7 @@ def write_manifest(entries):
     ARTIFACTS_DIR.mkdir(parents=True, exist_ok=True)
     path = ARTIFACTS_DIR / "manifest.csv"
     with path.open("w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["xml", "num_ranks"])
         for xml_rel, num_ranks in entries:
             w.writerow([xml_rel, num_ranks])
