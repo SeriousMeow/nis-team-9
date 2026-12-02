@@ -42,3 +42,24 @@ def test_reading_uninitialized_scratch_fails(ring_xml: str) -> None:
     xml = xml.replace('srcbuf="i"', 'srcbuf="s"', 1)
     with pytest.raises(SimulationError, match="read before write"):
         simulate(xml, [[1, 2], [4, 8]], cost)
+
+
+def uniform_cost(operation: Operation) -> float:
+    return 1.0
+
+
+def test_fused_allreduce() -> None:
+    xml = (STATIC / "ring_n8_fusion1.xml").read_text(encoding="utf-8")
+    inputs = [[rank * 100 + index for index in range(8)] for rank in range(8)]
+
+    buffers, _ = simulate(xml, inputs, uniform_cost)
+
+    expected = [sum(column) for column in zip(*inputs)]
+    assert buffers == [expected] * 8
+
+
+def test_local_copy_reduce_and_nop() -> None:
+    xml = (STATIC / "local_copy.xml").read_text(encoding="utf-8")
+    buffers, metrics = simulate(xml, [[7, 9]], uniform_cost)
+    assert buffers == [[7, 16]]
+    assert metrics.time_ticks == 3.0

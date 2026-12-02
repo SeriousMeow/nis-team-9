@@ -1,4 +1,11 @@
 from .errors import SimulationError
+from .instructions import (
+    READS_SOURCE,
+    RECEIVES,
+    SENDS,
+    SUPPORTED_INSTRUCTIONS,
+    WRITES_DESTINATION,
+)
 from .models import InputBuffers
 from .schedule import GpuSchedule, Schedule, Step, ThreadBlock
 
@@ -45,24 +52,41 @@ def _validate_blocks(gpu: GpuSchedule, schedule: Schedule) -> None:
 def _validate_step(
     step: Step, block: ThreadBlock, gpu: GpuSchedule, gpu_count: int, location: str
 ) -> None:
-    if step.kind not in {"s", "r", "rrc"}:
+    if step.kind not in SUPPORTED_INSTRUCTIONS:
         raise SimulationError(f"{location}: unsupported instruction {step.kind!r}")
     if step.dependency_block != -1 or step.dependency_step != -1 or step.has_dependency:
         raise SimulationError(f"{location}: explicit dependencies are unsupported")
+    if step.kind == "nop":
+        return
 
-    peer = block.send if step.kind == "s" else block.recv
-    if not 0 <= peer < gpu_count or peer == gpu.rank:
+    if step.kind in SENDS:
+        _validate_peer(block.send, gpu.rank, gpu_count, location)
+    if step.kind in RECEIVES:
+        _validate_peer(block.recv, gpu.rank, gpu_count, location)
+
+    sizes = {"i": gpu.input_size, "o": gpu.output_size, "s": gpu.scratch_size}
+    if step.kind in READS_SOURCE:
+        _validate_range(sizes, step.src_buffer, step.src_offset, step.count, location)
+    if step.kind in WRITES_DESTINATION:
+        _validate_range(sizes, step.dst_buffer, step.dst_offset, step.count, location)
+
+
+def _validate_peer(peer: int, rank: int, gpu_count: int, location: str) -> None:
+    if not 0 <= peer < gpu_count or peer == rank:
         raise SimulationError(f"{location}: invalid peer {peer}")
 
-    if step.kind == "s":
-        buffer, offset = step.src_buffer, step.src_offset
-    else:
-        buffer, offset = step.dst_buffer, step.dst_offset
-    sizes = {"i": gpu.input_size, "o": gpu.output_size, "s": gpu.scratch_size}
+
+def _validate_range(
+    sizes: dict[str, int],
+    buffer: str,
+    offset: int,
+    count: int,
+    location: str,
+) -> None:
     if (
         buffer not in sizes
         or offset < 0
-        or step.count <= 0
-        or offset + step.count > sizes[buffer]
+        or count <= 0
+        or offset + count > sizes[buffer]
     ):
         raise SimulationError(f"{location}: invalid or unsupported buffer range")

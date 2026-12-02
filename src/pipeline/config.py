@@ -80,7 +80,7 @@ ALGORITHMS: GroupConfig = GroupConfig(
                 source=FileScheduleSource(
                     ARTIFACTS / f"algorithms/allpairs_cs1_n{size}.xml"
                 ),
-                expect=ExpectUnsupported("instruction 're'"),
+                expect=ExpectUnsupported("explicit dependencies"),
                 tags=frozenset({"unsupported"}),
             )
             for size in (4, 8, 16)
@@ -103,8 +103,6 @@ INSTR_FUSION: GroupConfig = GroupConfig(
         CaseConfig(
             id="ring_n8_fusion1",
             source=FileScheduleSource(ARTIFACTS / "instr_fusion/ring_n8_fusion1.xml"),
-            expect=ExpectUnsupported("instruction"),
-            tags=frozenset({"unsupported"}),
         ),
     ),
 )

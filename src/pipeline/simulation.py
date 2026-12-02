@@ -1,13 +1,12 @@
 from simulator import Operation, simulate
 from simulator.cost import CostFunction
+from simulator.instructions import SUPPORTED_INSTRUCTIONS
 from simulator.schedule import Schedule
 
 from .errors import UnsupportedFeatureError
 from .interfaces import CostModel
 from .models import CostOperation, SimulationRequest, SimulationResult
 from .stats import collect_stats
-
-SUPPORTED_INSTRUCTIONS: frozenset[str] = frozenset({"s", "r", "rrc"})
 
 
 def run_simulation(request: SimulationRequest) -> SimulationResult:

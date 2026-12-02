@@ -5,6 +5,7 @@ from math import isfinite
 
 from .cost import CostFunction, Operation
 from .errors import DeadlockError, SimulationError
+from .instructions import RECEIVES, SENDS, WRITES_DESTINATION
 from .models import InputBuffers, OutputBuffers, SimulationMetrics
 from .schedule import Step, ThreadBlock, parse_schedule
 from .validation import validate_schedule
@@ -108,23 +109,44 @@ def _run(
 def _prepare_step(
     state: BlockState, step: Step, buffers: GpuBuffers, messages: Messages
 ) -> list[int] | None:
-    if step.kind == "s":
-        region = slice(step.src_offset, step.src_offset + step.count)
-        return _read(buffers.get(step.src_buffer)[region], state.location)
+    if step.kind == "nop":
+        return []
 
-    queue = messages[state.block.recv, state.rank, state.block.channel]
-    if not queue:
-        return None
-    payload = queue.popleft()
-    if len(payload) != step.count:
-        raise SimulationError(
-            f"{state.location}: expected {step.count} blocks, received {len(payload)}"
+    if step.kind in RECEIVES:
+        queue = messages[state.block.recv, state.rank, state.block.channel]
+        if not queue:
+            return None
+        payload = queue.popleft()
+        if len(payload) != step.count:
+            raise SimulationError(
+                f"{state.location}: expected {step.count} blocks, received {len(payload)}"
+            )
+        if step.kind not in {"rrc", "rrs", "rrcs"}:
+            return payload
+        local = _read_region(
+            buffers, step.src_buffer, step.src_offset, step.count, state.location
         )
-    if step.kind == "rrc":
-        region = slice(step.dst_offset, step.dst_offset + step.count)
-        local = _read(buffers.get(step.dst_buffer)[region], state.location)
         return [left + right for left, right in zip(local, payload)]
-    return payload
+
+    source = _read_region(
+        buffers, step.src_buffer, step.src_offset, step.count, state.location
+    )
+    if step.kind == "re":
+        local = _read_region(
+            buffers, step.dst_buffer, step.dst_offset, step.count, state.location
+        )
+        return [left + right for left, right in zip(local, source)]
+    return source
+
+
+def _read_region(
+    buffers: GpuBuffers,
+    name: str,
+    offset: int,
+    count: int,
+    location: str,
+) -> list[int]:
+    return _read(buffers.get(name)[offset : offset + count], location)
 
 
 def _read(values: list[int | None], location: str) -> list[int]:
@@ -150,11 +172,11 @@ def _finish_events(
     while events and events[0].time == time:
         event = heappop(events)
         state, step = event.state, event.step
-        if step.kind == "s":
+        if step.kind in SENDS:
             messages[state.rank, state.block.send, state.block.channel].append(
                 event.payload
             )
-        else:
+        if step.kind in WRITES_DESTINATION:
             region = slice(step.dst_offset, step.dst_offset + step.count)
             buffers[state.rank].get(step.dst_buffer)[region] = event.payload
         state.cursor += 1

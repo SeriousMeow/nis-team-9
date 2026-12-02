@@ -32,7 +32,7 @@ def test_accepts_valid_schedule(ring_xml: str) -> None:
         ('s_chunks="0"', 's_chunks="-1"', "negative buffer size"),
         ('chan="0"', 'chan="1"', "invalid channel"),
         ('<step s="0"', '<step s="9"', "step indices must follow XML order"),
-        ('type="s"', 'type="cpy"', "unsupported instruction 'cpy'"),
+        ('type="s"', 'type="unknown"', "unsupported instruction 'unknown'"),
         ('depid="-1"', 'depid="0"', "explicit dependencies are unsupported"),
         ('deps="-1"', 'deps="0"', "explicit dependencies are unsupported"),
         ('hasdep="0"', 'hasdep="1"', "explicit dependencies are unsupported"),
