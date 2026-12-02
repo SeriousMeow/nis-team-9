@@ -1,6 +1,7 @@
 # P31-A. GC3: корректность расписаний
 
-**Проектное задание:** [P31-A. GC3: корректность расписаний](https://distsys.ru/osukhoroslov/nis2/src/branch/main/project-tasks/p31-a-gc3-correctness.md)
+**Проектное задание:
+** [P31-A. GC3: корректность расписаний](https://distsys.ru/osukhoroslov/nis2/src/branch/main/project-tasks/p31-a-gc3-correctness.md)
 
 **Участники:**
 
@@ -16,7 +17,8 @@
 src/scripts/run_example.sh
 ```
 
-Для этого необходимы операционная система Linux или macOS, Git и Python 3.12+, доступный в `PATH` как `python3` и поддерживающий `-m pip` и `-m venv`.
+Для этого необходимы операционная система Linux или macOS, Git и Python 3.12+, доступный в `PATH` как `python3` и
+поддерживающий `-m pip` и `-m venv`.
 
 Также можно использовать ручной вариант запуска, описанный ниже.
 
@@ -25,7 +27,7 @@ src/scripts/run_example.sh
 Работоспособность проверялась на Python 3.12. Установить зависимости можно командой из корня репозитория:
 
 ```sh
-python -m pip install .
+python -m pip install -e .
 ```
 
 Или использовать Nix dev shell:
@@ -36,7 +38,8 @@ nix develop
 
 ### Запуск примера
 
-Для проверки работы библиотеки мы использовали библиотечную реализацию алгоритма кольцевого AllReduce на 2 GPU. Код примера находится в [src/examples/ring_allreduce.py](src/examples/ring_allreduce.py).
+Для проверки работы библиотеки мы использовали библиотечную реализацию алгоритма кольцевого AllReduce на 2 GPU. Код
+примера находится в [src/examples/ring_allreduce.py](src/examples/ring_allreduce.py).
 
 Запуск:
 
@@ -44,7 +47,36 @@ nix develop
 python src/examples/ring_allreduce.py
 ```
 
-Результат сохраняется в файл `output.xml`. Его сохранённая копия доступна в [artifacts/example/ring_allreduce_2.xml](artifacts/example/ring_allreduce_2.xml).
+Результат сохраняется в файл `output.xml`. Его сохранённая копия доступна
+в [artifacts/example/ring_allreduce_2.xml](artifacts/example/ring_allreduce_2.xml).
+
+## Запуск пайплайна
+
+После установки зависимостей из корня репозитория можно запускать следующим образом:
+
+```sh
+python -m src.main <команда> [<аргументы>]
+```
+
+Команды:
+
+- `list` показывает настроенные тестовые случаи,
+- `run` запускает симулятор и сверяет результат с независимым эталоном.
+
+Статусы:
+
+- `passed` — результат совпал,
+- `failed` — не совпал,
+- `skipped` — случай ожидаемо не поддерживается,
+- `error` — ошибка.
+
+Формат отчёта `json` зарезервирован, но пока не реализован.
+
+Подробнее ознакомиться с доступными параметрами можно с помощью команды:
+
+```sh
+python -m src.main <команда> --help
+```
 
 ## Запуск тестов
 
