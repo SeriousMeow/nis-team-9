@@ -22,3 +22,7 @@ class UnsupportedFeatureError(PipelineError):
         if hint:
             message += f" ({hint})"
         super().__init__(message)
+
+
+class UnexpectedSuccessError(PipelineError):
+    pass

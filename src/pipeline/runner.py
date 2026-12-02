@@ -1,7 +1,7 @@
 from simulator.models import OutputBuffers
 from simulator.schedule import Schedule, parse_schedule
 
-from .errors import UnsupportedFeatureError
+from .errors import UnexpectedSuccessError, UnsupportedFeatureError
 from .interfaces import CostModel
 from .models import (
     CaseResult,
@@ -90,11 +90,18 @@ class CaseRunner:
                 error=error,
             )
 
-        status = (
-            CaseStatus.PASSED
-            if _outputs_match(expected, simulation.outputs)
-            else CaseStatus.FAILED
-        )
+        if isinstance(case.expect, (ExpectError, ExpectUnsupported)):
+            status = CaseStatus.FAILED
+            error: Exception | None = UnexpectedSuccessError(
+                f"expected {_describe_expectation(case.expect)}, "
+                "but execution succeeded"
+            )
+        elif _outputs_match(expected, simulation.outputs):
+            status = CaseStatus.PASSED
+            error = None
+        else:
+            status = CaseStatus.FAILED
+            error = None
         return CaseResult(
             case_id=case.id,
             input_name=input_name,
@@ -104,7 +111,7 @@ class CaseRunner:
             actual=simulation.outputs,
             metrics=simulation.metrics,
             stats=simulation.stats,
-            error=None,
+            error=error,
         )
 
     @staticmethod
@@ -153,6 +160,14 @@ def _outputs_match(expected: OutputBuffers, actual: OutputBuffers) -> bool:
             if expected_value != actual_value:
                 return False
     return True
+
+
+def _describe_expectation(expect: Expectation) -> str:
+    if isinstance(expect, ExpectError):
+        return f"error {expect.error_type.__name__}"
+    if isinstance(expect, ExpectUnsupported):
+        return f"unsupported feature {expect.feature!r}"
+    return "success"
 
 
 def _classify_error(expect: Expectation, error: Exception) -> CaseStatus:

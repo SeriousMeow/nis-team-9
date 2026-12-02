@@ -103,8 +103,6 @@ INSTR_FUSION: GroupConfig = GroupConfig(
         CaseConfig(
             id="ring_n8_fusion0",
             source=FileScheduleSource(ARTIFACTS / "instr_fusion/ring_n8_fusion0.xml"),
-            expect=ExpectUnsupported("explicit dependencies"),
-            tags=frozenset({"unsupported"}),
         ),
         CaseConfig(
             id="ring_n8_fusion1",
