@@ -34,7 +34,18 @@
             pythonImportsCheck = [ "msccl" "msccl.language" ];
             doCheck = false;
           };
-          python = pkgs.python312.withPackages (ps: [ msccl ps.pytest ]);
+          tyro = pkgs.python312Packages.tyro.overridePythonAttrs {
+            version = "1.0.17";
+            src = pkgs.fetchFromGitHub {
+              owner = "brentyi";
+              repo = "tyro";
+              rev = "v1.0.17";
+              hash = "sha256-ZQU/XuevUtKoPXhQ6geko3mBTULCSBA3aFCA5aJFSJQ=";
+            };
+            doCheck = false;
+            nativeCheckInputs = [];
+          };
+          python = pkgs.python312.withPackages (ps: [ msccl ps.pytest tyro ]);
         in
         {
           default = pkgs.mkShell {
