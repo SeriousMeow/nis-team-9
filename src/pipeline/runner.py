@@ -83,6 +83,8 @@ class CaseRunner:
         except Exception as error:
             return CaseResult(
                 case_id=case.id,
+                group=case.group,
+                tags=tuple(sorted(case.tags)),
                 input_name=input_name,
                 cost_name=cost_model.name,
                 status=_classify_error(case.expect, error),
@@ -107,6 +109,8 @@ class CaseRunner:
             error = None
         return CaseResult(
             case_id=case.id,
+            group=case.group,
+            tags=tuple(sorted(case.tags)),
             input_name=input_name,
             cost_name=cost_model.name,
             status=status,
@@ -140,6 +144,8 @@ class CaseRunner:
         return [
             CaseResult(
                 case_id=case.id,
+                group=case.group,
+                tags=tuple(sorted(case.tags)),
                 input_name=input_name,
                 cost_name=cost_model.name,
                 status=status,

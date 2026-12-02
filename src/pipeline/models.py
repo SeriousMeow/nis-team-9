@@ -84,6 +84,8 @@ class SimulationResult:
 @dataclass
 class CaseResult:
     case_id: CaseId
+    group: str | None
+    tags: tuple[str, ...]
     input_name: str
     cost_name: str
     status: CaseStatus
