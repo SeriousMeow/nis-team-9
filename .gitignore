@@ -17,3 +17,6 @@ __pycache__/
 
 # JetBrains
 /.idea
+
+# demo recording
+/artifacts/reports/demo.json
